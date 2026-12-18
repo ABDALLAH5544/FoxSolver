@@ -53,19 +53,19 @@ body::after{
 
 /* NAV */
 .nav{
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
   position:sticky;top:12px;z-index:50;
   background:rgba(6,9,15,.82);backdrop-filter:blur(16px);
   border:1px solid var(--line-o);
   border-radius:16px;padding:8px 16px;margin-bottom:26px;
   box-shadow:0 0 30px rgba(255,122,26,.16);
 }
-.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:1px}
-.nav-brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ember);box-shadow:0 0 16px rgba(255,122,26,.7)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:1px;min-width:0}
+.nav-brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ember);box-shadow:0 0 16px rgba(255,122,26,.7);flex:none}
 .nav-brand b{color:var(--steel)} .nav-brand i{font-style:normal;color:var(--ember)}
 .nav-cta{
   display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:14px;
-  padding:8px 18px;border-radius:12px;
+  padding:8px 18px;border-radius:12px;white-space:nowrap;flex:none;
   background:linear-gradient(90deg,var(--flame),var(--ember));
   box-shadow:0 0 20px rgba(255,90,0,.5);transition:transform .2s,box-shadow .2s;
 }
@@ -105,13 +105,13 @@ body::after{
 @keyframes scan{0%,100%{top:18%;opacity:0}15%,85%{opacity:.85}50%{top:72%}}
 
 .live-pill{
-  display:inline-flex;align-items:center;gap:9px;
+  display:inline-flex;align-items:center;gap:9px;max-width:100%;
   border:1px solid var(--line-c);background:rgba(34,211,255,.08);
   color:#bdf2ff;font-weight:700;font-size:14px;padding:6px 18px;border-radius:999px;margin-bottom:16px;
 }
-.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.5s infinite}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.5s infinite;flex:none}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
-h1{font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.3;margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.3;margin-bottom:14px;overflow-wrap:anywhere}
 h1 .grad{
   background:linear-gradient(100deg,var(--steel) 10%,var(--ember) 45%,var(--flame) 70%,var(--cyan) 100%);
   background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -123,7 +123,7 @@ h1 .grad{
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
 .chip{
   background:rgba(8,12,19,.85);border:1px solid rgba(255,255,255,.14);
-  padding:8px 16px;border-radius:12px;font-weight:700;font-size:14.5px;
+  padding:8px 16px;border-radius:12px;font-weight:700;font-size:14.5px;max-width:100%;
 }
 .chip.hot{border-color:var(--ember);background:linear-gradient(90deg,rgba(255,122,26,.22),rgba(255,90,0,.08));box-shadow:0 0 18px rgba(255,122,26,.25)}
 
@@ -131,7 +131,7 @@ h1 .grad{
 .btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
   text-decoration:none;color:#fff;font-weight:900;font-size:20px;
-  padding:17px 44px;border-radius:16px;min-width:300px;overflow:hidden;
+  padding:17px 44px;border-radius:16px;min-width:300px;max-width:100%;overflow:hidden;
   background:linear-gradient(90deg,var(--flame),var(--ember),#ffa04a,var(--flame));background-size:250% auto;
   border:1px solid rgba(255,255,255,.28);
   box-shadow:0 0 34px rgba(255,90,0,.6),0 10px 30px rgba(0,0,0,.5);
@@ -155,7 +155,7 @@ h1 .grad{
 .sec-head{text-align:center;margin-bottom:24px}
 .sec-head h2{font-size:clamp(24px,4vw,32px);font-weight:900}
 .sec-head p{color:var(--muted);font-weight:600}
-.divider{height:34px;margin:0 auto 34px;max-width:620px;opacity:.9}
+.divider{height:34px;margin:0 auto 34px;max-width:620px;width:100%;opacity:.9}
 .divider path{stroke-dasharray:6 8;animation:dash 2.4s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-56}}
 
@@ -173,7 +173,7 @@ h1 .grad{
   box-shadow:0 0 16px var(--ember);
 }
 .tag{display:inline-block;background:rgba(255,122,26,.18);border:1px solid var(--line-o);color:#ffc999;font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px;margin-bottom:10px}
-.spot h2{font-size:27px;font-weight:900;line-height:1.4;margin-bottom:8px}
+.spot h2{font-size:clamp(22px,4.5vw,27px);font-weight:900;line-height:1.4;margin-bottom:8px}
 .spot h2 em{font-style:normal;color:var(--ember)}
 .spot p{color:var(--muted);font-weight:600}
 .reseller{background:rgba(3,5,9,.85);border:1px solid var(--line-c);border-radius:20px;padding:20px}
@@ -235,11 +235,30 @@ h1 .grad{
 
 a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 
-@media(max-width:768px){.spot{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .spot{grid-template-columns:1fr;padding:22px 18px}
+  .wrap{padding:12px 14px 56px}
+}
 @media(max-width:640px){
-  .stats{grid-template-columns:1fr;gap:12px}
+  .nav{top:8px;padding:7px 12px;margin-bottom:18px;border-radius:14px}
+  .nav-brand{font-size:18px;gap:8px}
+  .nav-brand img{width:36px;height:36px}
+  .nav-cta{padding:8px 13px;font-size:13px}
+  .hero{padding:0 0 26px}
+  .logo-stage{width:min(310px,84vw)}
+  .live-pill{font-size:12.5px;padding:6px 12px;text-align:center}
+  .lead{font-size:15px}
+  .chips{gap:8px;margin-bottom:20px}
+  .chip{font-size:13px;padding:7px 12px}
+  .trust{gap:10px 14px;font-size:13px}
+  .stats{grid-template-columns:1fr;gap:12px;padding:16px}
   .stat+.stat{border-right:0;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
-  .btn{width:100%;min-width:0;font-size:18px;padding:16px 22px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{padding:20px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .reseller{padding:16px}
+  .dl{padding:32px 16px;border-radius:22px}
+  .btn{width:100%;min-width:0;font-size:17px;padding:15px 18px}
   .nav-cta span{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -258,7 +277,7 @@ a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
       <img src="https://res.cloudinary.com/dynryxjsu/image/upload/v1797569477/74182-circle_l5aaki.png" alt="FOX SOLVER">
       <span><b>FOX</b> <i>SOLVER</i></span>
     </div>
-    <a class="nav-cta" href="https://t.me/QureoAutobot" target="_blank" rel="noopener">✈️ <span>افتح البوت على تيليجرام</span></a>
+    <a class="nav-cta" href="https://t.me/QureoAutobot?start=start" target="_blank" rel="noopener">✈️ <span>افتح البوت على تيليجرام</span></a>
   </nav>
 
   <header class="hero">
@@ -283,7 +302,7 @@ a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
       <span class="chip">📊 حل منصة الثقافة المالية</span>
     </div>
 
-    <a class="btn" href="https://t.me/QureoAutobot" target="_blank" rel="noopener">
+    <a class="btn" href="https://t.me/QureoAutobot?start=start" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.5 1.2 12c-1.1-.3-1.1-1.1.2-1.600L20.500 3c.9-.3 1.700.2 1.400 1.300Z"/></svg>
       <span>ابدأ البوت على تيليجرام</span>
     </a>
@@ -368,7 +387,7 @@ a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     <img class="mini" src="https://res.cloudinary.com/dynryxjsu/image/upload/v1797569477/74182-circle_l5aaki.png" alt="FOX SOLVER">
     <h2>ابدأ مع FOX SOLVER دلوقتي</h2>
     <p>التحميل والاستخدام من خلال بوت تيليجرام الرسمي. اضغط الزر وابدأ فرصتك المجانية فوراً.</p>
-    <a class="btn cyan" href="https://t.me/QureoAutobot" target="_blank" rel="noopener">
+    <a class="btn cyan" href="https://t.me/QureoAutobot?start=start" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.5 1.2 12c-1.1-.3-1.1-1.1.2-1.600L20.500 3c.9-.3 1.700.2 1.400 1.300Z"/></svg>
       <span>افتح @QureoAutobot</span>
     </a>
@@ -378,6 +397,22 @@ a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 </div>
 
 <script>
+/* Auto-send /start deep link when clicking Telegram bot buttons */
+(function(){
+  var deepLink="https://t.me/QureoAutobot?start=start";
+  var appLink="tg://resolve?domain=QureoAutobot&start=start";
+  document.querySelectorAll('a[href*="t.me/QureoAutobot"]').forEach(function(a){
+    a.setAttribute("href",deepLink);
+    a.addEventListener("click",function(e){
+      if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+        e.preventDefault();
+        window.location.href=appLink;
+        setTimeout(function(){window.open(deepLink,"_blank","noopener");},450);
+      }
+    });
+  });
+})();
+
 /* Embers + circuit nodes */
 (function(){
   var c=document.getElementById('embers');
